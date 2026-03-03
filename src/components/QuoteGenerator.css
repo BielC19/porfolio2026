@@ -1,0 +1,282 @@
+/* ── Section header ───────────────────────────────────────────────────────── */
+.quote__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ── Form card ────────────────────────────────────────────────────────────── */
+.quote__card {
+    max-width: 36rem;
+    margin: 0 auto;
+    background: var(--color-white);
+    border: 1px solid var(--color-slate-200);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+/* ── Form layout ──────────────────────────────────────────────────────────── */
+.quote__form {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* ── Field group ──────────────────────────────────────────────────────────── */
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field__label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-slate-700);
+    margin-bottom: 0.375rem;
+}
+
+.field__label span {
+    color: var(--color-red-400);
+}
+
+.field__input,
+.field__textarea {
+    width: 100%;
+    border: 1px solid var(--color-slate-300);
+    border-radius: var(--radius-lg);
+    padding: 0.625rem 0.875rem;
+    font-size: var(--text-sm);
+    font-family: var(--font-sans);
+    color: var(--color-slate-800);
+    background: var(--color-white);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field__input::placeholder,
+.field__textarea::placeholder {
+    color: var(--color-slate-400);
+}
+
+.field__input:focus,
+.field__textarea:focus {
+    border-color: var(--color-blue-700);
+    box-shadow: 0 0 0 3px var(--color-blue-100);
+}
+
+.field__input--error,
+.field__textarea--error {
+    border-color: var(--color-red-400);
+    background: var(--color-red-50);
+}
+
+.field__input:disabled,
+.field__textarea:disabled {
+    background: var(--color-slate-50);
+    cursor: not-allowed;
+}
+
+.field__textarea {
+    resize: none;
+}
+
+/* ── Services fieldset ────────────────────────────────────────────────────── */
+.services {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.services__legend {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-slate-700);
+    margin-bottom: 0.625rem;
+}
+
+.services__legend span {
+    color: var(--color-red-400);
+}
+
+.services__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+    .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ── Service option (custom checkbox card) ────────────────────────────────── */
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.75rem var(--space-4);
+    border: 1px solid var(--color-slate-200);
+    border-radius: var(--radius-xl);
+    background: var(--color-slate-50);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
+    user-select: none;
+}
+
+.service-option:hover {
+    border-color: var(--color-slate-300);
+}
+
+.service-option--checked {
+    border-color: var(--color-blue-700);
+    background: var(--color-blue-50);
+    color: var(--color-blue-700);
+}
+
+.service-option--disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.service-option__input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.service-option__checkbox {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-slate-300);
+    background: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.service-option__checkbox--checked {
+    background: var(--color-blue-700);
+    border-color: var(--color-blue-700);
+}
+
+.service-option__label {
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+/* ── Error / success banners ──────────────────────────────────────────────── */
+.quote__error-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    background: var(--color-red-50);
+    border: 1px solid var(--color-red-100);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4);
+}
+
+.quote__error-banner-icon {
+    color: var(--color-red-400);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.quote__error-title {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-red-700);
+}
+
+.quote__error-msg {
+    font-size: var(--text-xs);
+    color: var(--color-red-400);
+    margin-top: 0.125rem;
+}
+
+/* ── Submit footer note ───────────────────────────────────────────────────── */
+.quote__note {
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--color-slate-400);
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────────────── */
+.spinner {
+    width: 1rem;
+    height: 1rem;
+    animation: spin 1s linear infinite;
+}
+
+/* ── Success state ────────────────────────────────────────────────────────── */
+.quote__success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-16) var(--space-8);
+    text-align: center;
+}
+
+.quote__success-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-full);
+    background: var(--color-emerald-50);
+    border: 1px solid #d1fae5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-emerald-500);
+}
+
+.quote__success-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-slate-800);
+    margin: 0;
+}
+
+.quote__success-body {
+    font-size: var(--text-sm);
+    color: var(--color-slate-500);
+    max-width: 24rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.quote__success-body strong {
+    color: var(--color-blue-700);
+    font-weight: 600;
+}
+
+.quote__success-note {
+    font-size: var(--text-xs);
+    color: var(--color-slate-400);
+    margin: 0;
+}
+
+.quote__success-reset {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-blue-700);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.quote__success-reset:hover {
+    color: var(--color-blue-800);
+}
